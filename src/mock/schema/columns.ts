@@ -223,9 +223,34 @@ const ANNOUNCEMENT_FIELDS: MockFieldSchema[] = [
   { field: 'is_top', title: '置顶' },
 ]
 
+/** 发文：文号、密级、紧急程度、流转状态 */
+const DISPATCH_FIELDS: MockFieldSchema[] = [
+  { field: 'doc_no', title: '文号' },
+  { field: 'title', title: '标题' },
+  { field: 'secret_level', title: '密级' },
+  { field: 'urgency', title: '紧急程度' },
+  { field: 'drafter', title: '拟稿人' },
+  { field: 'draft_date', title: '拟稿日期' },
+  { field: 'receiver', title: '主送单位' },
+  { field: 'status', title: '状态' },
+]
+
+/** 收文：来文单位、收文号、密级、承办人 */
+const RECEIVE_FIELDS: MockFieldSchema[] = [
+  { field: 'doc_no', title: '收文号' },
+  { field: 'from_unit', title: '来文单位' },
+  { field: 'title', title: '标题' },
+  { field: 'secret_level', title: '密级' },
+  { field: 'urgency', title: '紧急程度' },
+  { field: 'receive_date', title: '收文日期' },
+  { field: 'handler', title: '承办人' },
+  { field: 'status', title: '状态' },
+]
+
 const FIELD_OVERRIDES: Record<string, MockFieldSchema[]> = {
   'office/announcement': ANNOUNCEMENT_FIELDS,
-  'office/announcement': ANNOUNCEMENT_FIELDS,
+  'office/dispatch': DISPATCH_FIELDS,
+  'office/receive': RECEIVE_FIELDS,
   // 角色页：自动结构来自「角色授权」表单
   'access/role': ROLE_FIELDS,
   'access/partner-role': ROLE_FIELDS,

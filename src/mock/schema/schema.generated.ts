@@ -3109,6 +3109,128 @@ export const MODULE_SCHEMA: Record<string, MockDirSchema> = {
       }
     ]
   },
+  "office/dispatch": {
+    "formats": [
+      "atlas/office/dispatch/list"
+    ],
+    "columnFields": [
+      {
+        "field": "doc_no",
+        "title": "文号"
+      },
+      {
+        "field": "secret_level",
+        "title": "密级"
+      },
+      {
+        "field": "urgency",
+        "title": "紧急程度"
+      },
+      {
+        "field": "drafter",
+        "title": "拟稿人"
+      },
+      {
+        "field": "draft_date",
+        "title": "拟稿日期"
+      },
+      {
+        "field": "status",
+        "title": "状态"
+      }
+    ],
+    "fields": [
+      {
+        "field": "doc_no",
+        "title": "文号"
+      },
+      {
+        "field": "secret_level",
+        "title": "密级"
+      },
+      {
+        "field": "urgency",
+        "title": "紧急程度"
+      },
+      {
+        "field": "drafter",
+        "title": "拟稿人"
+      },
+      {
+        "field": "draft_date",
+        "title": "拟稿日期"
+      },
+      {
+        "field": "status",
+        "title": "状态"
+      }
+    ]
+  },
+  "office/receive": {
+    "formats": [
+      "atlas/office/receive/list"
+    ],
+    "columnFields": [
+      {
+        "field": "doc_no",
+        "title": "收文号"
+      },
+      {
+        "field": "from_unit",
+        "title": "来文单位"
+      },
+      {
+        "field": "secret_level",
+        "title": "密级"
+      },
+      {
+        "field": "urgency",
+        "title": "紧急程度"
+      },
+      {
+        "field": "receive_date",
+        "title": "收文日期"
+      },
+      {
+        "field": "handler",
+        "title": "承办人"
+      },
+      {
+        "field": "status",
+        "title": "状态"
+      }
+    ],
+    "fields": [
+      {
+        "field": "doc_no",
+        "title": "收文号"
+      },
+      {
+        "field": "from_unit",
+        "title": "来文单位"
+      },
+      {
+        "field": "secret_level",
+        "title": "密级"
+      },
+      {
+        "field": "urgency",
+        "title": "紧急程度"
+      },
+      {
+        "field": "receive_date",
+        "title": "收文日期"
+      },
+      {
+        "field": "handler",
+        "title": "承办人"
+      },
+      {
+        "field": "status",
+        "title": "状态"
+      }
+    ]
+  },
   "preview": {
     "formats": [],
     "columnFields": [],
@@ -3934,6 +4056,8 @@ export const FORMAT_OWNER: Record<string, string> = {
   "atlas/masterdata/subject": "masterdata/subject",
   "atlas/masterdata/warehouse": "masterdata/warehouse",
   "atlas/office/announcement/list": "office/announcement",
+  "atlas/office/dispatch/list": "office/dispatch",
+  "atlas/office/receive/list": "office/receive",
   "atlas/purchase/order/list": "purchase/order/list",
   "atlas/purchase/order/request": "purchase/order/request",
   "atlas/purchase/settlement/payable": "purchase/settlement/payable",
@@ -3964,7 +4088,7 @@ export const FIELD_TITLE_DICT: Record<string, string> = {
   "flow_no": "流水号",
   "flow_type": "类型",
   "asset_name": "资产名称",
-  "handler": "经办人",
+  "handler": "承办人",
   "from_dept": "原部门",
   "to_dept": "新部门",
   "flow_date": "发生日期",
@@ -4130,6 +4254,13 @@ export const FIELD_TITLE_DICT: Record<string, string> = {
   "publish_time": "发布时间",
   "read_count": "已读 / 应读",
   "status": "状态",
+  "doc_no": "收文号",
+  "secret_level": "密级",
+  "urgency": "紧急程度",
+  "drafter": "拟稿人",
+  "draft_date": "拟稿日期",
+  "from_unit": "来文单位",
+  "receive_date": "收文日期",
   "order_no": "采购订单",
   "supplier_name": "供应商名称",
   "item_category": "品类",
@@ -4251,6 +4382,7 @@ export const ROUTE_PERMISSIONS: string[] = [
   "MDM_PAYROLL_ITEM",
   "MDM_SUBJECT",
   "OFFICE_ANNOUNCEMENT",
+  "OFFICE_DOCUMENT",
   "PUR_ORDER_LIST",
   "PUR_ORDER_REQUEST",
   "PUR_REPORT_OVERVIEW",

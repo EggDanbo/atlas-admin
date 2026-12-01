@@ -26,7 +26,7 @@ import {
 import { resolveFinanceMock } from './data/finance'
 import { resolveHrMock } from './data/hr'
 import { applyMutation, withMutation } from './data/mutation'
-import { resolveAnnouncementDetail, resolveAnnouncementList } from './data/office'
+import { resolveAnnouncementDetail, resolveAnnouncementList, resolveDispatchDetail, resolveDispatchList, resolveReceiveDetail, resolveReceiveList } from './data/office'
 import { buildPermissionTree, MOCK_PERMISSION_CODES } from './data/permissions'
 import { resolvePurchaseMock } from './data/purchase'
 import { createRng, dateOffset, floatBetween, intBetween, pick, toDateString, toDateTimeString } from './data/random'
@@ -1351,6 +1351,16 @@ export function handleMockRequest(input: MockRequestInput): MockPayload {
       return ok(resolveAnnouncementList(params))
     if (DETAIL_ACTIONS.has(action))
       return ok(resolveAnnouncementDetail(String(params.id ?? '')))
+  }
+
+  // ---------- 公文 ----------
+  // 公文：发文与收文各占一个视图目录
+  if (/^office\/(dispatch|receive)/.test(module)) {
+    const isDispatch = /dispatch/.test(path)
+    if (/\/(search|list)$/.test(path))
+      return ok(isDispatch ? resolveDispatchList(params) : resolveReceiveList(params))
+    if (DETAIL_ACTIONS.has(action))
+      return ok(isDispatch ? resolveDispatchDetail(String(params.id ?? '')) : resolveReceiveDetail(String(params.id ?? '')))
   }
 
   // ---------- 通用列表 ----------

@@ -7,7 +7,7 @@ const routes: RouteRecordRaw[] = [
     meta: {
       title: '协同办公',
       icon: 'ant-design:notification-outlined',
-      permissions: ['OFFICE_ANNOUNCEMENT'],
+      permissions: ['OFFICE_ANNOUNCEMENT', 'OFFICE_DOCUMENT'],
       alwaysShow: true,
       sort: 15,
     },
@@ -21,6 +21,26 @@ const routes: RouteRecordRaw[] = [
           keepAlive: true,
         },
         component: () => import('@/views/office/announcement/index.vue'),
+      },
+      {
+        path: 'dispatch',
+        name: 'OfficeDispatch',
+        meta: {
+          title: '发文管理',
+          permissions: ['OFFICE_DOCUMENT'],
+          keepAlive: true,
+        },
+        component: () => import('@/views/office/dispatch/index.vue'),
+      },
+      {
+        path: 'receive',
+        name: 'OfficeReceive',
+        meta: {
+          title: '收文管理',
+          permissions: ['OFFICE_DOCUMENT'],
+          keepAlive: true,
+        },
+        component: () => import('@/views/office/receive/index.vue'),
       },
     ],
   },
