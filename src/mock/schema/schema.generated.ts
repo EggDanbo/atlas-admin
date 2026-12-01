@@ -453,7 +453,7 @@ export const MODULE_SCHEMA: Record<string, MockDirSchema> = {
       },
       {
         "field": "status",
-        "title": ""
+        "title": "状态"
       }
     ]
   },
@@ -469,7 +469,7 @@ export const MODULE_SCHEMA: Record<string, MockDirSchema> = {
       },
       {
         "field": "status",
-        "title": ""
+        "title": "状态"
       },
       {
         "field": "team_name",
@@ -1349,6 +1349,11 @@ export const MODULE_SCHEMA: Record<string, MockDirSchema> = {
     "fields": []
   },
   "dashboard/overview": {
+    "formats": [],
+    "columnFields": [],
+    "fields": []
+  },
+  "dashboard/screen": {
     "formats": [],
     "columnFields": [],
     "fields": []
@@ -3063,6 +3068,47 @@ export const MODULE_SCHEMA: Record<string, MockDirSchema> = {
     "columnFields": [],
     "fields": []
   },
+  "office/announcement": {
+    "formats": [
+      "atlas/office/announcement/list"
+    ],
+    "columnFields": [
+      {
+        "field": "publisher",
+        "title": "发布人"
+      },
+      {
+        "field": "publish_time",
+        "title": "发布时间"
+      },
+      {
+        "field": "read_count",
+        "title": "已读 / 应读"
+      },
+      {
+        "field": "status",
+        "title": "状态"
+      }
+    ],
+    "fields": [
+      {
+        "field": "publisher",
+        "title": "发布人"
+      },
+      {
+        "field": "publish_time",
+        "title": "发布时间"
+      },
+      {
+        "field": "read_count",
+        "title": "已读 / 应读"
+      },
+      {
+        "field": "status",
+        "title": "状态"
+      }
+    ]
+  },
   "preview": {
     "formats": [],
     "columnFields": [],
@@ -3082,7 +3128,7 @@ export const MODULE_SCHEMA: Record<string, MockDirSchema> = {
       },
       {
         "field": "status",
-        "title": ""
+        "title": "状态"
       }
     ]
   },
@@ -3887,6 +3933,7 @@ export const FORMAT_OWNER: Record<string, string> = {
   "atlas/masterdata/payroll-item": "masterdata/payroll-item",
   "atlas/masterdata/subject": "masterdata/subject",
   "atlas/masterdata/warehouse": "masterdata/warehouse",
+  "atlas/office/announcement/list": "office/announcement",
   "atlas/purchase/order/list": "purchase/order/list",
   "atlas/purchase/order/request": "purchase/order/request",
   "atlas/purchase/settlement/payable": "purchase/settlement/payable",
@@ -4079,6 +4126,10 @@ export const FIELD_TITLE_DICT: Record<string, string> = {
   "social_amount": "社保",
   "fund_amount": "公积金",
   "tax_amount": "个税",
+  "publisher": "发布人",
+  "publish_time": "发布时间",
+  "read_count": "已读 / 应读",
+  "status": "状态",
   "order_no": "采购订单",
   "supplier_name": "供应商名称",
   "item_category": "品类",
@@ -4199,6 +4250,7 @@ export const ROUTE_PERMISSIONS: string[] = [
   "MDM_HOLIDAY",
   "MDM_PAYROLL_ITEM",
   "MDM_SUBJECT",
+  "OFFICE_ANNOUNCEMENT",
   "PUR_ORDER_LIST",
   "PUR_ORDER_REQUEST",
   "PUR_REPORT_OVERVIEW",

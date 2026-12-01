@@ -26,6 +26,7 @@ import {
 import { resolveFinanceMock } from './data/finance'
 import { resolveHrMock } from './data/hr'
 import { applyMutation, withMutation } from './data/mutation'
+import { resolveAnnouncementDetail, resolveAnnouncementList } from './data/office'
 import { buildPermissionTree, MOCK_PERMISSION_CODES } from './data/permissions'
 import { resolvePurchaseMock } from './data/purchase'
 import { createRng, dateOffset, floatBetween, intBetween, pick, toDateString, toDateTimeString } from './data/random'
@@ -1342,6 +1343,14 @@ export function handleMockRequest(input: MockRequestInput): MockPayload {
         { name: '导入结果.csv', url: `data:text/csv;charset=utf-8,${encodeURIComponent(csv)}` },
       ],
     })
+  }
+
+  // ---------- 协同办公 ----------
+  if (/^office\/announcement/.test(module)) {
+    if (/\/(search|list)$/.test(path))
+      return ok(resolveAnnouncementList(params))
+    if (DETAIL_ACTIONS.has(action))
+      return ok(resolveAnnouncementDetail(String(params.id ?? '')))
   }
 
   // ---------- 通用列表 ----------

@@ -533,7 +533,8 @@ function computeTableHeight() {
 
   nextTick(() => {
     const tableEl = table.$el
-    if (!tableEl) {
+    // v-if 切换（骨架屏 ↔ 表格）的瞬间，$el 可能还是注释节点，没有 querySelector
+    if (!tableEl || typeof tableEl.querySelector !== 'function') {
       return
     }
     const headEl = tableEl.querySelector('.vxe-table--header')
@@ -870,168 +871,171 @@ defineExpose({
     </div>
     <div v-if="isShowTable">
       <AdvInputModal ref="advInputModal" />
-      <TableSkeleton v-if="showSkeleton" :rows="8" :columns="6" />
-      <vxe-grid
-        v-else
-        ref="tableElRef"
-        v-bind="getTableBindValues"
-        :size="tableSize"
-        :loading="getLoading"
-        :data="getDataSourceRef"
-        :seq-config="getSeqConfig"
-        :data-filter-mode="filterMode"
-        :data-has-filter="!hasNotFilter()"
-        @column-resizable-change="resizableChange"
-        @column-dragend="columnDragChange"
-        @cell-dblclick="onCellDblclick"
-        @checkbox-change="onCheckboxChange"
-        @checkbox-all="onCheckboxChange"
-        @sort-change="onGridSortChange"
-        @radio-change="onRadioChange"
-        @edit-closed="onEditClosed"
-        @edit-actived="onEditActived"
-        @edit-disabled="onEditDisabled"
-        @current-change="onCurrentChange"
-        @scroll="onScroll"
-        @data-change="onDataChange"
-      >
-        <template #empty>
-          <div class="table-empty">
-            <Icon icon="ant-design:inbox-outlined" class="table-empty__icon" />
-            <p class="table-empty__title">
-              暂无数据
-            </p>
-            <p class="table-empty__desc">
-              换个筛选条件试试，或先新增一条记录
-            </p>
-          </div>
-        </template>
-        <template #pager>
-          <div v-if="getPaginationBindValues" ref="paginationRef" class="pagination">
-            <n-pagination
-              v-bind="getPaginationBindValues"
-              @update:page="updatePage"
-              @update:page-size="updatePageSize"
+      <div class="table-wrap">
+        <vxe-grid
+          ref="tableElRef"
+          v-bind="getTableBindValues"
+          :size="tableSize"
+          :loading="getLoading"
+          :data="getDataSourceRef"
+          :seq-config="getSeqConfig"
+          :data-filter-mode="filterMode"
+          :data-has-filter="!hasNotFilter()"
+          @column-resizable-change="resizableChange"
+          @column-dragend="columnDragChange"
+          @cell-dblclick="onCellDblclick"
+          @checkbox-change="onCheckboxChange"
+          @checkbox-all="onCheckboxChange"
+          @sort-change="onGridSortChange"
+          @radio-change="onRadioChange"
+          @edit-closed="onEditClosed"
+          @edit-actived="onEditActived"
+          @edit-disabled="onEditDisabled"
+          @current-change="onCurrentChange"
+          @scroll="onScroll"
+          @data-change="onDataChange"
+        >
+          <template #empty>
+            <div class="table-empty">
+              <Icon icon="ant-design:inbox-outlined" class="table-empty__icon" />
+              <p class="table-empty__title">
+                暂无数据
+              </p>
+              <p class="table-empty__desc">
+                换个筛选条件试试，或先新增一条记录
+              </p>
+            </div>
+          </template>
+          <template #pager>
+            <div v-if="getPaginationBindValues" ref="paginationRef" class="pagination">
+              <n-pagination
+                v-bind="getPaginationBindValues"
+                @update:page="updatePage"
+                @update:page-size="updatePageSize"
+              >
+                <template #prefix="{ itemCount }">
+                  共 {{ itemCount }} 条
+                </template>
+              </n-pagination>
+            </div>
+          </template>
+
+          <template v-for="item in Object.keys($slots)" :key="item" #[item]="data">
+            <slot v-bind="data" :name="item" />
+          </template>
+
+          <!-- 序号列底部筛选 - 显示合计值和筛选文字 -->
+          <template #seq_filter="{ _columnIndex, $rowIndex, items }">
+            <div
+              v-if="(hasNotFilter() || $rowIndex === 0) && items[_columnIndex]"
+              class="flex flex-1 justify-center"
             >
-              <template #prefix="{ itemCount }">
-                共 {{ itemCount }} 条
-              </template>
-            </n-pagination>
-          </div>
-        </template>
-
-        <template v-for="item in Object.keys($slots)" :key="item" #[item]="data">
-          <slot v-bind="data" :name="item" />
-        </template>
-
-        <!-- 序号列底部筛选 - 显示合计值和筛选文字 -->
-        <template #seq_filter="{ _columnIndex, $rowIndex, items }">
-          <div
-            v-if="(hasNotFilter() || $rowIndex === 0) && items[_columnIndex]"
-            class="flex flex-1 justify-center"
-          >
-            {{ items[_columnIndex] }}
-          </div>
-          <div
-            v-if="filterOptions.some((q) => q.isfilter) && (!hasSumColumn() || $rowIndex > 0)"
-            class="flex flex-1 justify-center text-gray-500"
-          >
-            筛选
-          </div>
-        </template>
-
-        <!-- 序号列浮动筛选 - 显示筛选文字 -->
-        <template #seq_floating_filter>
-          <div v-if="filterOptions.some((q) => q.isfilter)" class="flex flex-1 justify-center text-gray-500">
-            筛选
-          </div>
-        </template>
-
-        <!-- checkbox列底部筛选 - 重置条件按钮 -->
-        <template #checkbox_filter="{ $rowIndex }">
-          <div
-            v-if="!getProps.checkboxDisabled && filterOptions.some((q) => q.isfilter) && (!hasSumColumn() || $rowIndex > 0)"
-            class="flex flex-1 justify-center"
-          >
-            <n-tooltip trigger="hover">
-              <template #trigger>
-                <n-button circle quaternary @click="reloadData">
-                  <template #icon>
-                    <n-icon><Icon icon="ant-design:clear-outlined" /></n-icon>
-                  </template>
-                </n-button>
-              </template>
-              <span>重置条件</span>
-            </n-tooltip>
-          </div>
-        </template>
-
-        <!-- checkbox列浮动筛选 - 重置条件按钮 -->
-        <template #checkbox_floating_filter>
-          <div v-if="!getProps.checkboxDisabled && filterOptions.some((q) => q.isfilter)" class="flex flex-1 justify-center">
-            <n-tooltip trigger="hover">
-              <template #trigger>
-                <n-button circle quaternary @click="reloadData">
-                  <template #icon>
-                    <n-icon><Icon icon="ant-design:clear-outlined" /></n-icon>
-                  </template>
-                </n-button>
-              </template>
-              <span>重置条件</span>
-            </n-tooltip>
-          </div>
-        </template>
-
-        <!-- 筛选组件 -->
-        <template
-          v-for="(item, key) in filterOptions"
-          #[`${item.column}_filter`]="{ _columnIndex, $rowIndex, items }"
-          :key="key"
-        >
-          <!-- 底部筛选模式才显示筛选组件 -->
-          <template v-if="filterMode === 'footer'">
-            <div v-if="hasNotFilter() || $rowIndex === 0">
               {{ items[_columnIndex] }}
             </div>
-            <div v-if="item.isfilter && (!hasSumColumn() || $rowIndex > 0)" class="font-normal">
-              <AdvInput
-                :adv-search="advSearch"
-                :value="item"
-                placeholder="筛选"
-                @select-change="advInputSearch"
-                @input-entry-change="advInputSearch"
-                @pick-change="advInputSearch"
-                @show="advInputShow"
-              />
+            <div
+              v-if="filterOptions.some((q) => q.isfilter) && (!hasSumColumn() || $rowIndex > 0)"
+              class="flex flex-1 justify-center text-gray-500"
+            >
+              筛选
             </div>
           </template>
-          <!-- 浮动筛选模式下只显示汇总值 -->
-          <template v-else>
-            <div v-if="hasNotFilter() || $rowIndex === 0">
-              {{ items[_columnIndex] }}
-            </div>
-          </template>
-        </template>
 
-        <!-- 浮动筛选组件 -->
-        <template
-          v-for="(item, key) in filterOptions"
-          #[`${item.column}_floating_filter`]="{ option }"
-          :key="`floating-${key}`"
-        >
-          <AdvInput
-            v-if="item.isfilter"
-            :adv-search="advSearch"
-            :value="item"
-            :floating-option="option"
-            placeholder="筛选"
-            @select-change="advInputSearch"
-            @input-entry-change="advInputSearch"
-            @pick-change="advInputSearch"
-            @show="advInputShow"
-          />
-        </template>
-      </vxe-grid>
+          <!-- 序号列浮动筛选 - 显示筛选文字 -->
+          <template #seq_floating_filter>
+            <div v-if="filterOptions.some((q) => q.isfilter)" class="flex flex-1 justify-center text-gray-500">
+              筛选
+            </div>
+          </template>
+
+          <!-- checkbox列底部筛选 - 重置条件按钮 -->
+          <template #checkbox_filter="{ $rowIndex }">
+            <div
+              v-if="!getProps.checkboxDisabled && filterOptions.some((q) => q.isfilter) && (!hasSumColumn() || $rowIndex > 0)"
+              class="flex flex-1 justify-center"
+            >
+              <n-tooltip trigger="hover">
+                <template #trigger>
+                  <n-button circle quaternary @click="reloadData">
+                    <template #icon>
+                      <n-icon><Icon icon="ant-design:clear-outlined" /></n-icon>
+                    </template>
+                  </n-button>
+                </template>
+                <span>重置条件</span>
+              </n-tooltip>
+            </div>
+          </template>
+
+          <!-- checkbox列浮动筛选 - 重置条件按钮 -->
+          <template #checkbox_floating_filter>
+            <div v-if="!getProps.checkboxDisabled && filterOptions.some((q) => q.isfilter)" class="flex flex-1 justify-center">
+              <n-tooltip trigger="hover">
+                <template #trigger>
+                  <n-button circle quaternary @click="reloadData">
+                    <template #icon>
+                      <n-icon><Icon icon="ant-design:clear-outlined" /></n-icon>
+                    </template>
+                  </n-button>
+                </template>
+                <span>重置条件</span>
+              </n-tooltip>
+            </div>
+          </template>
+
+          <!-- 筛选组件 -->
+          <template
+            v-for="(item, key) in filterOptions"
+            #[`${item.column}_filter`]="{ _columnIndex, $rowIndex, items }"
+            :key="key"
+          >
+            <!-- 底部筛选模式才显示筛选组件 -->
+            <template v-if="filterMode === 'footer'">
+              <div v-if="hasNotFilter() || $rowIndex === 0">
+                {{ items[_columnIndex] }}
+              </div>
+              <div v-if="item.isfilter && (!hasSumColumn() || $rowIndex > 0)" class="font-normal">
+                <AdvInput
+                  :adv-search="advSearch"
+                  :value="item"
+                  placeholder="筛选"
+                  @select-change="advInputSearch"
+                  @input-entry-change="advInputSearch"
+                  @pick-change="advInputSearch"
+                  @show="advInputShow"
+                />
+              </div>
+            </template>
+            <!-- 浮动筛选模式下只显示汇总值 -->
+            <template v-else>
+              <div v-if="hasNotFilter() || $rowIndex === 0">
+                {{ items[_columnIndex] }}
+              </div>
+            </template>
+          </template>
+
+          <!-- 浮动筛选组件 -->
+          <template
+            v-for="(item, key) in filterOptions"
+            #[`${item.column}_floating_filter`]="{ option }"
+            :key="`floating-${key}`"
+          >
+            <AdvInput
+              v-if="item.isfilter"
+              :adv-search="advSearch"
+              :value="item"
+              :floating-option="option"
+              placeholder="筛选"
+              @select-change="advInputSearch"
+              @input-entry-change="advInputSearch"
+              @pick-change="advInputSearch"
+              @show="advInputShow"
+            />
+          </template>
+        </vxe-grid>
+        <div v-if="showSkeleton" class="table-skeleton-mask">
+          <TableSkeleton :rows="8" :columns="6" />
+        </div>
+      </div>
     </div>
   </div>
 </template>
@@ -1119,6 +1123,19 @@ html[data-vxe-ui-theme='dark'] {
 .table-toolbar-right-icon {
   display: flex;
   align-items: center;
+}
+
+.table-wrap {
+  position: relative;
+}
+
+/* 骨架屏盖在表格上，而不是替换它：表格不渲染就不会发首次请求 */
+.table-skeleton-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--atlas-canvas);
+  overflow: hidden;
 }
 
 .table-empty {

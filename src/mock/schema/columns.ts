@@ -212,7 +212,20 @@ const ITEM_FIELDS: MockFieldSchema[] = [
 ]
 
 /** 需要覆盖自动结构的格式 */
+/** 公告：标题/类型/置顶这几个字段名和属性名容易撞，显式登记避免自动提取漏掉 */
+const ANNOUNCEMENT_FIELDS: MockFieldSchema[] = [
+  { field: 'title', title: '标题' },
+  { field: 'type', title: '类型' },
+  { field: 'publisher', title: '发布人' },
+  { field: 'publish_time', title: '发布时间' },
+  { field: 'read_count', title: '已读 / 应读' },
+  { field: 'status', title: '状态' },
+  { field: 'is_top', title: '置顶' },
+]
+
 const FIELD_OVERRIDES: Record<string, MockFieldSchema[]> = {
+  'office/announcement': ANNOUNCEMENT_FIELDS,
+  'office/announcement': ANNOUNCEMENT_FIELDS,
   // 角色页：自动结构来自「角色授权」表单
   'access/role': ROLE_FIELDS,
   'access/partner-role': ROLE_FIELDS,
