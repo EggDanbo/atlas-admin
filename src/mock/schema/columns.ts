@@ -233,6 +233,8 @@ const DISPATCH_FIELDS: MockFieldSchema[] = [
   { field: 'draft_date', title: '拟稿日期' },
   { field: 'receiver', title: '主送单位' },
   { field: 'status', title: '状态' },
+  // 纯操作列，字段本身没有值，靠页面插槽渲染预览按钮
+  { field: 'preview', title: '红头' },
 ]
 
 /** 收文：来文单位、收文号、密级、承办人 */

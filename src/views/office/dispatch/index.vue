@@ -4,6 +4,7 @@ import { SpQueryGrid } from '@/components/SpQueryGrid'
 import { useListPage } from '@/hooks/list'
 import { useRecordActions } from '@/hooks/list/useRecordActions'
 import { document } from '@/service/api/office'
+import RedHeaderDoc from '@/views/office/components/RedHeaderDoc.vue'
 
 /**
  * 发文管理
@@ -20,6 +21,15 @@ function createQueryModel() {
 }
 
 type QueryModel = ReturnType<typeof createQueryModel> & Service.SearchCondition
+
+/** 红头预览：列表数据本身带正文，不用再请求一次 */
+const previewVisible = ref(false)
+const previewDoc = ref<Recordable>({})
+
+function openPreview(row: Recordable) {
+  previewDoc.value = row
+  previewVisible.value = true
+}
 
 const { operateColumn, RecordFormHost, openCreate, canAdd } = useRecordActions({
   format: 'atlas/office/dispatch/list',
@@ -40,6 +50,7 @@ const { tableRef, pageLoading, queryModel, gridOptions, handleExportOrPrint, has
     { field: 'drafter', title: '拟稿人', width: 90, align: 'center' },
     { field: 'draft_date', title: '拟稿日期', width: 150 },
     { field: 'status', title: '状态', width: 100, align: 'center', slots: { default: 'status' } },
+    { field: 'preview', title: '红头', width: 76, align: 'center', slots: { default: 'preview' } },
     operateColumn,
   ],
 })
@@ -125,15 +136,47 @@ export default { name: 'OfficeDispatch' }
               {{ row?.status }}
             </n-tag>
           </template>
+
+          <template #preview="{ row }">
+            <n-button text type="primary" size="tiny" @click="openPreview(row)">
+              预览
+            </n-button>
+          </template>
         </SpTable>
       </n-card>
     </n-flex>
 
     <RecordFormHost />
+
+    <!-- 红头文件预览 -->
+    <n-modal v-model:show="previewVisible" preset="card" class="red-doc-modal" title="红头文件预览">
+      <div class="red-doc-scroll">
+        <RedHeaderDoc :doc="previewDoc" />
+      </div>
+    </n-modal>
   </NaPage>
 </template>
 
 <style scoped lang="less">
+.red-doc-modal {
+  width: 880px;
+  max-width: 94vw;
+}
+
+.red-doc-scroll {
+  max-height: 68vh;
+  overflow: auto;
+  background: var(--atlas-surface-sunken, #f5f5f5);
+  padding: 12px 0;
+
+  // A4 版心在弹窗里偏大，等比缩一点才能一屏看完
+  :deep(.red-doc) {
+    transform: scale(0.86);
+    transform-origin: top center;
+    margin-bottom: -56px;
+  }
+}
+
 .text-muted {
   color: var(--atlas-text-tertiary);
 }
