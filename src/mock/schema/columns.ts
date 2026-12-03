@@ -249,10 +249,49 @@ const RECEIVE_FIELDS: MockFieldSchema[] = [
   { field: 'status', title: '状态' },
 ]
 
+/** 用车申请：起止时间合成 period 一列，避免占两列宽 */
+const VEHICLE_FIELDS: MockFieldSchema[] = [
+  { field: 'apply_no', title: '申请单号' },
+  { field: 'applicant', title: '申请人' },
+  { field: 'reason', title: '用车事由' },
+  { field: 'destination', title: '目的地' },
+  { field: 'period', title: '用车时间' },
+  { field: 'passengers', title: '人数' },
+  { field: 'vehicle', title: '车辆' },
+  { field: 'status', title: '状态' },
+]
+
+/** 会议室预定 */
+const MEETING_FIELDS: MockFieldSchema[] = [
+  { field: 'booking_no', title: '预定单号' },
+  { field: 'room', title: '会议室' },
+  { field: 'subject', title: '会议主题' },
+  { field: 'period', title: '使用时间' },
+  { field: 'attendees', title: '人数' },
+  { field: 'booker', title: '预定人' },
+  { field: 'status', title: '状态' },
+]
+
+/** 办公用品领用 */
+const SUPPLIES_FIELDS: MockFieldSchema[] = [
+  { field: 'apply_no', title: '领用单号' },
+  { field: 'applicant', title: '申请人' },
+  { field: 'dept_name', title: '领用部门' },
+  { field: 'item_name', title: '物品名称' },
+  { field: 'quantity', title: '数量' },
+  { field: 'unit', title: '单位' },
+  { field: 'purpose', title: '用途' },
+  { field: 'apply_date', title: '领用日期' },
+  { field: 'status', title: '状态' },
+]
+
 const FIELD_OVERRIDES: Record<string, MockFieldSchema[]> = {
   'office/announcement': ANNOUNCEMENT_FIELDS,
   'office/dispatch': DISPATCH_FIELDS,
   'office/receive': RECEIVE_FIELDS,
+  'office/vehicle': VEHICLE_FIELDS,
+  'office/meeting': MEETING_FIELDS,
+  'office/supplies': SUPPLIES_FIELDS,
   // 角色页：自动结构来自「角色授权」表单
   'access/role': ROLE_FIELDS,
   'access/partner-role': ROLE_FIELDS,

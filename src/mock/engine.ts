@@ -27,6 +27,7 @@ import { resolveFinanceMock } from './data/finance'
 import { resolveHrMock } from './data/hr'
 import { applyMutation, withMutation } from './data/mutation'
 import { resolveAnnouncementDetail, resolveAnnouncementList, resolveDispatchDetail, resolveDispatchList, resolveReceiveDetail, resolveReceiveList } from './data/office'
+import { resolveMeetingList, resolveSuppliesList, resolveVehicleList } from './data/office-admin'
 import { buildPermissionTree, MOCK_PERMISSION_CODES } from './data/permissions'
 import { resolvePurchaseMock } from './data/purchase'
 import { createRng, dateOffset, floatBetween, intBetween, pick, toDateString, toDateTimeString } from './data/random'
@@ -1361,6 +1362,17 @@ export function handleMockRequest(input: MockRequestInput): MockPayload {
       return ok(isDispatch ? resolveDispatchList(params) : resolveReceiveList(params))
     if (DETAIL_ACTIONS.has(action))
       return ok(isDispatch ? resolveDispatchDetail(String(params.id ?? '')) : resolveReceiveDetail(String(params.id ?? '')))
+  }
+
+  // ---------- 行政事务 ----------
+  if (/^office\/(vehicle|meeting|supplies)/.test(module)) {
+    if (/\/(search|list)$/.test(path)) {
+      if (/vehicle/.test(path))
+        return ok(resolveVehicleList(params))
+      if (/meeting/.test(path))
+        return ok(resolveMeetingList(params))
+      return ok(resolveSuppliesList(params))
+    }
   }
 
   // ---------- 通用列表 ----------

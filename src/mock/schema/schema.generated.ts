@@ -2501,7 +2501,7 @@ export const MODULE_SCHEMA: Record<string, MockDirSchema> = {
       },
       {
         "field": "unit",
-        "title": ""
+        "title": "单位"
       },
       {
         "field": "life",
@@ -2593,7 +2593,7 @@ export const MODULE_SCHEMA: Record<string, MockDirSchema> = {
       },
       {
         "field": "unit",
-        "title": ""
+        "title": "单位"
       },
       {
         "field": "rate",
@@ -2817,7 +2817,7 @@ export const MODULE_SCHEMA: Record<string, MockDirSchema> = {
       },
       {
         "field": "unit",
-        "title": ""
+        "title": "单位"
       },
       {
         "field": "life",
@@ -2861,7 +2861,7 @@ export const MODULE_SCHEMA: Record<string, MockDirSchema> = {
       },
       {
         "field": "unit",
-        "title": ""
+        "title": "单位"
       },
       {
         "field": "least",
@@ -3137,6 +3137,10 @@ export const MODULE_SCHEMA: Record<string, MockDirSchema> = {
       {
         "field": "status",
         "title": "状态"
+      },
+      {
+        "field": "preview",
+        "title": "红头"
       }
     ],
     "fields": [
@@ -3159,6 +3163,75 @@ export const MODULE_SCHEMA: Record<string, MockDirSchema> = {
       {
         "field": "draft_date",
         "title": "拟稿日期"
+      },
+      {
+        "field": "status",
+        "title": "状态"
+      },
+      {
+        "field": "preview",
+        "title": "红头"
+      }
+    ]
+  },
+  "office/meeting": {
+    "formats": [
+      "atlas/office/meeting/list"
+    ],
+    "columnFields": [
+      {
+        "field": "booking_no",
+        "title": "预定单号"
+      },
+      {
+        "field": "room",
+        "title": "会议室"
+      },
+      {
+        "field": "subject",
+        "title": "会议主题"
+      },
+      {
+        "field": "start_time",
+        "title": "使用时间"
+      },
+      {
+        "field": "attendees",
+        "title": "人数"
+      },
+      {
+        "field": "booker",
+        "title": "预定人"
+      },
+      {
+        "field": "status",
+        "title": "状态"
+      }
+    ],
+    "fields": [
+      {
+        "field": "booking_no",
+        "title": "预定单号"
+      },
+      {
+        "field": "room",
+        "title": "会议室"
+      },
+      {
+        "field": "subject",
+        "title": "会议主题"
+      },
+      {
+        "field": "start_time",
+        "title": "使用时间"
+      },
+      {
+        "field": "attendees",
+        "title": "人数"
+      },
+      {
+        "field": "booker",
+        "title": "预定人"
       },
       {
         "field": "status",
@@ -3224,6 +3297,168 @@ export const MODULE_SCHEMA: Record<string, MockDirSchema> = {
       {
         "field": "handler",
         "title": "承办人"
+      },
+      {
+        "field": "status",
+        "title": "状态"
+      }
+    ]
+  },
+  "office/supplies": {
+    "formats": [
+      "atlas/office/supplies/list"
+    ],
+    "columnFields": [
+      {
+        "field": "apply_no",
+        "title": "领用单号"
+      },
+      {
+        "field": "applicant",
+        "title": "申请人"
+      },
+      {
+        "field": "dept_name",
+        "title": "领用部门"
+      },
+      {
+        "field": "item_name",
+        "title": "物品名称"
+      },
+      {
+        "field": "quantity",
+        "title": "数量"
+      },
+      {
+        "field": "unit",
+        "title": "单位"
+      },
+      {
+        "field": "purpose",
+        "title": "用途"
+      },
+      {
+        "field": "apply_date",
+        "title": "领用日期"
+      },
+      {
+        "field": "status",
+        "title": "状态"
+      }
+    ],
+    "fields": [
+      {
+        "field": "apply_no",
+        "title": "领用单号"
+      },
+      {
+        "field": "applicant",
+        "title": "申请人"
+      },
+      {
+        "field": "dept_name",
+        "title": "领用部门"
+      },
+      {
+        "field": "item_name",
+        "title": "物品名称"
+      },
+      {
+        "field": "quantity",
+        "title": "数量"
+      },
+      {
+        "field": "unit",
+        "title": "单位"
+      },
+      {
+        "field": "purpose",
+        "title": "用途"
+      },
+      {
+        "field": "apply_date",
+        "title": "领用日期"
+      },
+      {
+        "field": "status",
+        "title": "状态"
+      }
+    ]
+  },
+  "office/vehicle": {
+    "formats": [
+      "atlas/office/vehicle/list"
+    ],
+    "columnFields": [
+      {
+        "field": "apply_no",
+        "title": "申请单号"
+      },
+      {
+        "field": "applicant",
+        "title": "申请人"
+      },
+      {
+        "field": "reason",
+        "title": "用车事由"
+      },
+      {
+        "field": "destination",
+        "title": "目的地"
+      },
+      {
+        "field": "start_time",
+        "title": "用车时间"
+      },
+      {
+        "field": "passengers",
+        "title": "人数"
+      },
+      {
+        "field": "vehicle",
+        "title": "车辆"
+      },
+      {
+        "field": "driver",
+        "title": "司机"
+      },
+      {
+        "field": "status",
+        "title": "状态"
+      }
+    ],
+    "fields": [
+      {
+        "field": "apply_no",
+        "title": "申请单号"
+      },
+      {
+        "field": "applicant",
+        "title": "申请人"
+      },
+      {
+        "field": "reason",
+        "title": "用车事由"
+      },
+      {
+        "field": "destination",
+        "title": "目的地"
+      },
+      {
+        "field": "start_time",
+        "title": "用车时间"
+      },
+      {
+        "field": "passengers",
+        "title": "人数"
+      },
+      {
+        "field": "vehicle",
+        "title": "车辆"
+      },
+      {
+        "field": "driver",
+        "title": "司机"
       },
       {
         "field": "status",
@@ -4057,7 +4292,10 @@ export const FORMAT_OWNER: Record<string, string> = {
   "atlas/masterdata/warehouse": "masterdata/warehouse",
   "atlas/office/announcement/list": "office/announcement",
   "atlas/office/dispatch/list": "office/dispatch",
+  "atlas/office/meeting/list": "office/meeting",
   "atlas/office/receive/list": "office/receive",
+  "atlas/office/supplies/list": "office/supplies",
+  "atlas/office/vehicle/list": "office/vehicle",
   "atlas/purchase/order/list": "purchase/order/list",
   "atlas/purchase/order/request": "purchase/order/request",
   "atlas/purchase/settlement/payable": "purchase/settlement/payable",
@@ -4095,7 +4333,7 @@ export const FIELD_TITLE_DICT: Record<string, string> = {
   "flow_state": "状态",
   "asset_no": "资产编号",
   "asset_category": "资产类别",
-  "dept_name": "部门",
+  "dept_name": "领用部门",
   "keeper": "使用人",
   "asset_state": "状态",
   "purchase_date": "购置日期",
@@ -4156,7 +4394,7 @@ export const FIELD_TITLE_DICT: Record<string, string> = {
   "remain_amount": "剩余",
   "execution_rate": "执行率(%)",
   "claim_no": "关联申请单",
-  "applicant": "收款人",
+  "applicant": "申请人",
   "apply_date": "申请日期",
   "claim_state": "状态",
   "contract_no": "合同编号",
@@ -4232,7 +4470,7 @@ export const FIELD_TITLE_DICT: Record<string, string> = {
   "employee_no": "工号",
   "movement_type": "异动类型",
   "effect_date": "生效日期",
-  "reason": "异动原因",
+  "reason": "用车事由",
   "operator": "经办人",
   "position_name": "岗位",
   "job_grade": "职级",
@@ -4259,8 +4497,24 @@ export const FIELD_TITLE_DICT: Record<string, string> = {
   "urgency": "紧急程度",
   "drafter": "拟稿人",
   "draft_date": "拟稿日期",
+  "preview": "红头",
+  "booking_no": "预定单号",
+  "room": "会议室",
+  "subject": "会议主题",
+  "start_time": "用车时间",
+  "attendees": "人数",
+  "booker": "预定人",
   "from_unit": "来文单位",
   "receive_date": "收文日期",
+  "apply_no": "申请单号",
+  "item_name": "物品名称",
+  "quantity": "数量",
+  "unit": "单位",
+  "purpose": "用途",
+  "destination": "目的地",
+  "passengers": "人数",
+  "vehicle": "车辆",
+  "driver": "司机",
   "order_no": "采购订单",
   "supplier_name": "供应商名称",
   "item_category": "品类",
@@ -4270,8 +4524,6 @@ export const FIELD_TITLE_DICT: Record<string, string> = {
   "expect_arrival": "期望到货",
   "order_state": "状态",
   "request_no": "申请单号",
-  "item_name": "物品名称",
-  "quantity": "数量",
   "request_state": "状态",
   "payable_no": "应付单号",
   "payable_amount": "应付金额",
@@ -4381,6 +4633,7 @@ export const ROUTE_PERMISSIONS: string[] = [
   "MDM_HOLIDAY",
   "MDM_PAYROLL_ITEM",
   "MDM_SUBJECT",
+  "OFFICE_ADMIN",
   "OFFICE_ANNOUNCEMENT",
   "OFFICE_DOCUMENT",
   "PUR_ORDER_LIST",

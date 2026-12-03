@@ -7,7 +7,7 @@ const routes: RouteRecordRaw[] = [
     meta: {
       title: '协同办公',
       icon: 'ant-design:notification-outlined',
-      permissions: ['OFFICE_ANNOUNCEMENT', 'OFFICE_DOCUMENT'],
+      permissions: ['OFFICE_ANNOUNCEMENT', 'OFFICE_DOCUMENT', 'OFFICE_ADMIN'],
       alwaysShow: true,
       sort: 15,
     },
@@ -41,6 +41,36 @@ const routes: RouteRecordRaw[] = [
           keepAlive: true,
         },
         component: () => import('@/views/office/receive/index.vue'),
+      },
+      {
+        path: 'vehicle',
+        name: 'OfficeVehicle',
+        meta: {
+          title: '用车申请',
+          permissions: ['OFFICE_ADMIN'],
+          keepAlive: true,
+        },
+        component: () => import('@/views/office/vehicle/index.vue'),
+      },
+      {
+        path: 'meeting',
+        name: 'OfficeMeeting',
+        meta: {
+          title: '会议室预定',
+          permissions: ['OFFICE_ADMIN'],
+          keepAlive: true,
+        },
+        component: () => import('@/views/office/meeting/index.vue'),
+      },
+      {
+        path: 'supplies',
+        name: 'OfficeSupplies',
+        meta: {
+          title: '办公用品领用',
+          permissions: ['OFFICE_ADMIN'],
+          keepAlive: true,
+        },
+        component: () => import('@/views/office/supplies/index.vue'),
       },
     ],
   },
