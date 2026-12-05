@@ -22,6 +22,15 @@ const routes: RouteRecordRaw[] = [
         component: () => import('@/views/system/parameter/index.vue'),
       },
       {
+        path: 'workflow',
+        name: 'SystemWorkflow',
+        meta: {
+          title: '流程模板',
+          permissions: ['SYS_WORKFLOW'],
+        },
+        component: () => import('@/views/system/workflow/index.vue'),
+      },
+      {
         path: 'dictionary',
         name: 'SystemDictionary',
         meta: {

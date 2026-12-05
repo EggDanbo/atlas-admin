@@ -4235,6 +4235,11 @@ export const MODULE_SCHEMA: Record<string, MockDirSchema> = {
     "formats": [],
     "columnFields": [],
     "fields": []
+  },
+  "system/workflow": {
+    "formats": [],
+    "columnFields": [],
+    "fields": []
   }
 }
 
@@ -4647,5 +4652,6 @@ export const ROUTE_PERMISSIONS: string[] = [
   "SYS_DICTIONARY",
   "SYS_GRID",
   "SYS_LOG",
-  "SYS_PARAMETER"
+  "SYS_PARAMETER",
+  "SYS_WORKFLOW"
 ]

@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import type { PropType } from 'vue'
 import { useModal } from '@/components/SpModal'
+import { MemberPicker } from '@/components/SpTablePicker'
 import { approve } from '@/service/api/workflow'
 import toast from '@/utils/toast'
 
@@ -116,6 +117,48 @@ function handleCancel() {
     },
   })
 }
+
+/* ---------------- 加签 / 转办 ---------------- */
+
+const handoverVisible = ref(false)
+const handoverType = ref<'加签' | '转办'>('加签')
+const handoverUsers = ref<string[]>([])
+const handoverRemark = ref('')
+const handoverLoading = ref(false)
+
+function openHandover(type: '加签' | '转办') {
+  handoverType.value = type
+  handoverUsers.value = []
+  handoverRemark.value = ''
+  handoverVisible.value = true
+}
+
+async function submitHandover() {
+  if (!handoverUsers.value.length) {
+    toast.error('请选择人员')
+    return
+  }
+
+  handoverLoading.value = true
+  try {
+    const { isSuccess } = await approve.process({
+      list: [{ id: props.model.id, biz_class: props.bizClass }],
+      status: handoverType.value,
+      remark: handoverRemark.value,
+      user_ids: handoverUsers.value,
+    })
+
+    if (!isSuccess)
+      return
+
+    toast.success(handoverType.value === '加签' ? '已加签，等待所加人员审批' : '已转办')
+    handoverVisible.value = false
+    emit('done')
+  }
+  finally {
+    handoverLoading.value = false
+  }
+}
 </script>
 
 <template>
@@ -133,6 +176,59 @@ function handleCancel() {
   >
     不同意
   </n-button>
+
+  <!-- 加签 / 转办：审批人临时加人，或把待办交给别人 -->
+  <n-dropdown
+    v-if="isApprove"
+    trigger="click"
+    :options="[
+      { label: '加签（加一个审批人）', key: '加签' },
+      { label: '转办（交给别人审）', key: '转办' },
+    ]"
+    @select="openHandover"
+  >
+    <n-button type="primary" secondary>
+      加签 / 转办
+    </n-button>
+  </n-dropdown>
+
+  <n-modal
+    v-model:show="handoverVisible"
+    preset="card"
+    :title="handoverType === '加签' ? '加签' : '转办'"
+    style="width: 460px"
+  >
+    <n-space vertical :size="12">
+      <div
+        class="handover-tip"
+        style="padding: 8px 10px; font-size: 12px; line-height: 1.6; color: var(--atlas-text-secondary); background: var(--atlas-surface-sunken, #f7f8fa); border-radius: 6px;"
+      >
+        {{ handoverType === '加签'
+          ? '被加签的人会多一个审批环节，同意后流程才继续往下走。'
+          : '当前待办会直接交给对方，你不再需要处理这张单子。' }}
+      </div>
+
+      <MemberPicker v-model:value="handoverUsers" multiple placeholder="请选择人员" />
+
+      <n-input
+        v-model:value="handoverRemark"
+        type="textarea"
+        :rows="3"
+        :placeholder="handoverType === '加签' ? '加签说明（选填）' : '转办说明（选填）'"
+      />
+    </n-space>
+
+    <template #footer>
+      <n-space justify="end">
+        <n-button size="small" @click="handoverVisible = false">
+          取消
+        </n-button>
+        <n-button size="small" type="primary" :loading="handoverLoading" @click="submitHandover">
+          确定
+        </n-button>
+      </n-space>
+    </template>
+  </n-modal>
   <n-button
     v-if="model.opt_cancel && isApprove"
     type="primary"
