@@ -178,3 +178,27 @@ export function resolveFlowTemplateList(params: Recordable) {
     isempty: list.length === 0,
   }
 }
+
+/**
+ * 更新模板节点
+ *
+ * 只支持改「审批人」和「生效条件」——这两项是业务方最常调的。
+ * 增删节点属于结构变更，真实系统里要走版本管理，这里不做。
+ */
+export function updateFlowTemplate(params: Recordable) {
+  const id = String(params.id ?? '')
+  const nodes = Array.isArray(params.nodes) ? params.nodes : null
+  const template = FLOW_TEMPLATES.find(item => item.id === id)
+
+  if (!template || !nodes)
+    return false
+
+  template.nodes = nodes.map((node: Recordable, index: number) => ({
+    name: String(node.name ?? template.nodes[index]?.name ?? ''),
+    approver: String(node.approver ?? ''),
+    condition: node.condition ? String(node.condition) : undefined,
+  }))
+  template.updated_at = toDateTimeString(new Date())
+
+  return true
+}

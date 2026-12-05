@@ -29,7 +29,7 @@ import { applyMutation, withMutation } from './data/mutation'
 import { resolveAnnouncementDetail, resolveAnnouncementList, resolveAnnouncementReaders, resolveDispatchDetail, resolveDispatchList, resolveReceiveDetail, resolveReceiveList } from './data/office'
 import { resolveMeetingList, resolveSuppliesList, resolveVehicleList } from './data/office-admin'
 import { resolveScheduleList, resolveTaskList } from './data/office-collab'
-import { resolveFlowTemplateList } from './data/office-flow'
+import { resolveFlowTemplateList, updateFlowTemplate } from './data/office-flow'
 import { buildPermissionTree, MOCK_PERMISSION_CODES } from './data/permissions'
 import { resolvePurchaseMock } from './data/purchase'
 import { createRng, dateOffset, floatBetween, intBetween, pick, toDateString, toDateTimeString } from './data/random'
@@ -1403,6 +1403,9 @@ export function handleMockRequest(input: MockRequestInput): MockPayload {
   if (/^(system\/workflow|office\/flow)/.test(module)) {
     if (/\/(search|list)$/.test(path))
       return ok(resolveFlowTemplateList(params))
+    // 保存：改节点审批人或条件
+    if (path.endsWith('save'))
+      return ok(updateFlowTemplate(params))
   }
 
   // ---------- 审批动作 ----------

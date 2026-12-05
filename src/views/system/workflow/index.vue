@@ -46,6 +46,46 @@ async function load() {
 }
 
 onMounted(load)
+
+/* ---------------- 节点编辑 ---------------- */
+
+const editVisible = ref(false)
+const editIndex = ref(0)
+const editForm = reactive({ approver: '', condition: '' })
+const saving = ref(false)
+
+function openEditNode(node: Recordable, index: number) {
+  editIndex.value = index
+  editForm.approver = String(node.approver ?? '')
+  editForm.condition = String(node.condition ?? '')
+  editVisible.value = true
+}
+
+async function saveNode() {
+  if (!active.value?.nodes)
+    return
+
+  saving.value = true
+  try {
+    // 以现有节点为底，只替换被编辑的这一项
+    const nodes = active.value.nodes.map((node: Recordable, index: number) => ({
+      name: node.name,
+      approver: index === editIndex.value ? editForm.approver : node.approver,
+      condition: index === editIndex.value ? (editForm.condition || undefined) : node.condition,
+    }))
+
+    const { isSuccess } = await request.Post('system/workflow/save', { id: active.value.id, nodes })
+    if (!isSuccess)
+      return
+
+    toast.success('已保存')
+    editVisible.value = false
+    await load()
+  }
+  finally {
+    saving.value = false
+  }
+}
 </script>
 
 <script lang="ts">
@@ -121,6 +161,12 @@ export default { name: 'SystemWorkflow' }
                 <div class="node__box">
                   <span class="node__index">{{ index + 1 }}</span>
                   {{ node.name }}
+                  <Icon
+                    icon="ant-design:edit-outlined"
+                    class="node__edit"
+                    title="修改审批人或条件"
+                    @click.stop="openEditNode(node, index)"
+                  />
                 </div>
                 <div class="node__condition">
                   <template v-if="node.condition">
@@ -145,7 +191,44 @@ export default { name: 'SystemWorkflow' }
           </div>
         </template>
 
-        <n-empty v-else description="请选择左侧模板" class="canvas-empty" />
+        <!-- 节点编辑：只改审批人与条件 -->
+        <n-modal
+          v-model:show="editVisible"
+          preset="card"
+          style="width: 420px"
+          :title="`修改节点「${active?.nodes?.[editIndex]?.name ?? ''}」`"
+        >
+          <n-space vertical :size="12">
+            <div>
+              <div class="field-label">
+                审批人
+              </div>
+              <n-input v-model:value="editForm.approver" placeholder="如：部门负责人 / 张启明" />
+            </div>
+            <div>
+              <div class="field-label">
+                生效条件
+              </div>
+              <n-input v-model:value="editForm.condition" placeholder="如：金额 > 5000（留空表示都走）" />
+              <div class="field-hint">
+                留空表示所有单据都会经过这一步。
+              </div>
+            </div>
+          </n-space>
+
+          <template #footer>
+            <n-space justify="end">
+              <n-button size="small" @click="editVisible = false">
+                取消
+              </n-button>
+              <n-button size="small" type="primary" :loading="saving" @click="saveNode">
+                保存
+              </n-button>
+            </n-space>
+          </template>
+        </n-modal>
+
+        <n-empty v-if="!active" description="请选择左侧模板" class="canvas-empty" />
       </n-card>
     </div>
   </NaPage>
@@ -358,6 +441,36 @@ export default { name: 'SystemWorkflow' }
   height: 3px;
   border-radius: 50%;
   background: var(--atlas-text-quaternary, #ccc);
+}
+
+.field-label {
+  margin-bottom: 5px;
+  font-size: 12px;
+  color: var(--atlas-text-secondary);
+}
+
+.field-hint {
+  margin-top: 5px;
+  font-size: 11px;
+  color: var(--atlas-text-quaternary, #b5b5b5);
+}
+
+/* 节点上的编辑图标：平时淡出，悬停才明显，避免抢流程图本身的注意力 */
+.node__edit {
+  margin-left: 2px;
+  font-size: 12px;
+  color: var(--atlas-text-quaternary, #c8c8c8);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+
+  &:hover {
+    color: var(--atlas-brand);
+  }
+}
+
+.node:hover .node__edit {
+  opacity: 1;
 }
 
 @media (max-width: 1200px) {
