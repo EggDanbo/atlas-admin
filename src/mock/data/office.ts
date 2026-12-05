@@ -546,3 +546,56 @@ export function resolveReceiveList(params: Recordable) {
 export function resolveReceiveDetail(id: string) {
   return RECEIVE_DOCS.find(item => item.id === id) ?? RECEIVE_DOCS[0]
 }
+
+/* ==================== 公告的已读明细 ==================== */
+
+const SURNAMES = ['张', '王', '李', '赵', '刘', '陈', '杨', '黄', '周', '吴', '徐', '孙', '马', '朱', '胡', '郭', '林', '何', '高', '罗']
+const GIVEN = ['伟', '芳', '娜', '敏', '静', '强', '磊', '洋', '艳', '勇', '军', '杰', '娟', '涛', '明', '超', '秀英', '霞', '平', '刚']
+const DEPTS = ['技术研发中心', '财务管理部', '人力资源部', '采购部', '资产管理部', '市场营销部', '行政管理部', '生产运营部']
+
+/**
+ * 公告的阅读情况
+ *
+ * 按公告的应读人数生成名单：前 read_count 个是已读，其余未读。
+ * 姓名和部门由序号派生，同一个公告每次打开看到的是同一批人。
+ */
+export function resolveAnnouncementReaders(id: string) {
+  const target = ANNOUNCEMENTS.find(item => item.id === id) ?? ANNOUNCEMENTS[0]
+  const total = target.total_count || 0
+  const read = Math.min(target.read_count || 0, total)
+
+  const rows = Array.from({ length: total }, (_, index) => {
+    const name = `${SURNAMES[index % SURNAMES.length]}${GIVEN[(index * 7) % GIVEN.length]}`
+    const dept = DEPTS[index % DEPTS.length]
+    const hasRead = index < read
+
+    // 阅读时间散在发布后的两小时内，按序号错开
+    const publishAt = new Date(String(target.publish_time).replace(' ', 'T')).getTime()
+    const readAt = hasRead
+      ? toDateTimeString(new Date(publishAt + (index % 120) * 60 * 1000 + 60 * 1000))
+      : ''
+
+    return {
+      id: `${target.id}-R${index + 1}`,
+      name,
+      dept_name: dept,
+      status: hasRead ? '已读' : '未读',
+      read_time: readAt,
+    }
+  })
+
+  const readRows = rows.filter(item => item.status === '已读')
+  const unreadRows = rows.filter(item => item.status === '未读')
+
+  return {
+    id: target.id,
+    title: target.title,
+    publish_time: target.publish_time,
+    total,
+    read: readRows.length,
+    unread: unreadRows.length,
+    rate: total ? Math.round((readRows.length / total) * 100) : 0,
+    readers: readRows,
+    unreaders: unreadRows,
+  }
+}

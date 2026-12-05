@@ -4,6 +4,7 @@ import { SpQueryGrid } from '@/components/SpQueryGrid'
 import { useListPage } from '@/hooks/list'
 import { useRecordActions } from '@/hooks/list/useRecordActions'
 import { announcement } from '@/service/api/office'
+import ReadStats from './ReadStats.vue'
 
 /**
  * 公告通知
@@ -20,6 +21,15 @@ function createQueryModel() {
 }
 
 type QueryModel = ReturnType<typeof createQueryModel> & Service.SearchCondition
+
+/** 点「已读/应读」看谁读了、谁没读 */
+const statsVisible = ref(false)
+const statsRow = ref<Recordable>({})
+
+function openStats(row: Recordable) {
+  statsRow.value = row
+  statsVisible.value = true
+}
 
 const { operateColumn, RecordFormHost, openCreate, canAdd } = useRecordActions({
   format: 'atlas/office/announcement/list',
@@ -131,7 +141,7 @@ export default { name: 'OfficeAnnouncement' }
           </template>
 
           <template #read="{ row }">
-            <div class="read-cell">
+            <div class="read-cell" title="点击查看谁读了、谁没读" @click="openStats(row)">
               <span class="read-cell__text">{{ row?.read_count }}/{{ row?.total_count }}</span>
               <n-progress
                 type="line"
@@ -160,6 +170,9 @@ export default { name: 'OfficeAnnouncement' }
     </n-flex>
 
     <RecordFormHost />
+
+    <!-- 阅读情况：谁读了、谁没读 -->
+    <ReadStats v-model:show="statsVisible" :row="statsRow" />
   </NaPage>
 </template>
 
@@ -167,6 +180,7 @@ export default { name: 'OfficeAnnouncement' }
 .read-cell {
   display: flex;
   flex-direction: column;
+  cursor: pointer;
   gap: 4px;
   padding: 2px 0;
 

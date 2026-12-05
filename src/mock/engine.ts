@@ -26,7 +26,7 @@ import {
 import { resolveFinanceMock } from './data/finance'
 import { resolveHrMock } from './data/hr'
 import { applyMutation, withMutation } from './data/mutation'
-import { resolveAnnouncementDetail, resolveAnnouncementList, resolveDispatchDetail, resolveDispatchList, resolveReceiveDetail, resolveReceiveList } from './data/office'
+import { resolveAnnouncementDetail, resolveAnnouncementList, resolveAnnouncementReaders, resolveDispatchDetail, resolveDispatchList, resolveReceiveDetail, resolveReceiveList } from './data/office'
 import { resolveMeetingList, resolveSuppliesList, resolveVehicleList } from './data/office-admin'
 import { resolveScheduleList, resolveTaskList } from './data/office-collab'
 import { resolveFlowTemplateList } from './data/office-flow'
@@ -1352,6 +1352,8 @@ export function handleMockRequest(input: MockRequestInput): MockPayload {
   if (/^office\/announcement/.test(module)) {
     if (/\/(search|list)$/.test(path))
       return ok(resolveAnnouncementList(params))
+    if (/readers/.test(path))
+      return ok(resolveAnnouncementReaders(String(params.id ?? '')))
     if (DETAIL_ACTIONS.has(action))
       return ok(resolveAnnouncementDetail(String(params.id ?? '')))
   }
