@@ -177,9 +177,9 @@ async function submitHandover() {
     不同意
   </n-button>
 
-  <!-- 加签 / 转办：审批人临时加人，或把待办交给别人 -->
+  <!-- 加签 / 转办：只能对还在审批中的单据操作；已通过/已作废的单子没有可转的待办 -->
   <n-dropdown
-    v-if="isApprove"
+    v-if="isApprove && model.opt_confirm"
     trigger="click"
     :options="[
       { label: '加签（加一个审批人）', key: '加签' },
