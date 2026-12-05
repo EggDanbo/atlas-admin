@@ -909,6 +909,20 @@ function toTime(value: unknown): number | null {
   return Number.isFinite(parsed) ? parsed : null
 }
 
+const flowPatches = new Map<string, Recordable[]>()
+
+const PATCH_SURNAMES = ['张', '王', '李', '赵', '刘', '陈', '杨', '黄', '周', '吴']
+const PATCH_GIVEN = ['伟', '芳', '强', '敏', '静', '磊', '洋', '艳', '军', '杰']
+
+/** 加签/转办的人员：按单据 id 派生，同一张单据反复操作看到的是同一批人 */
+function pickApproverName(id: string, salt: number): string {
+  let hash = salt
+  for (let i = 0; i < id.length; i++)
+    hash = (hash * 31 + id.charCodeAt(i)) % 997
+
+  return `${PATCH_SURNAMES[hash % PATCH_SURNAMES.length]}${PATCH_GIVEN[(hash + salt) % PATCH_GIVEN.length]}`
+}
+
 /**
  * 构建工作台待办条目
  *
@@ -1391,6 +1405,45 @@ export function handleMockRequest(input: MockRequestInput): MockPayload {
       return ok(resolveFlowTemplateList(params))
   }
 
+  // ---------- 审批动作 ----------
+  // 加签 / 转办要真的在流程里留下痕迹，否则点了按钮看不出任何变化。
+  // 这里把变更记在内存里，详情接口返回 processes 时追加进去。
+  if (/workflow\/approve\/process$/.test(path)) {
+    const status = String(params.status ?? '')
+    const items = Array.isArray(params.list) ? params.list : []
+    const remark = String(params.remark ?? '')
+
+    for (const item of items) {
+      const key = `${item.biz_class}:${item.id}`
+      const nodes = flowPatches.get(key) ?? []
+      const target = pickApproverName(String(item.id ?? ''), nodes.length)
+
+      if (status === '加签') {
+        nodes.push({
+          step_name: '加签审批',
+          audit_name: target,
+          status: '',
+          remark: remark || '审批人加签',
+          audit_time: '',
+        })
+      }
+      else if (status === '转办') {
+        nodes.push({
+          step_name: '转办',
+          audit_name: target,
+          status: '',
+          remark: remark || '原审批人转办',
+          audit_time: '',
+        })
+      }
+
+      if (nodes.length)
+        flowPatches.set(key, nodes)
+    }
+
+    return ok(true)
+  }
+
   // ---------- 通用列表 ----------
   if (LIST_ACTIONS.has(action))
     return ok(buildPage(module, params))
@@ -1414,6 +1467,11 @@ export function handleMockRequest(input: MockRequestInput): MockPayload {
       // 字段结构里 files 可能被生成为标量或留空，附件区需要数组，这里以 meta 的样例兜底
       payload.files = detail.files?.length ? detail.files : meta.files
       payload.processes = meta.processes
+      // 加签 / 转办过的单据，把补丁里的节点接在流程末尾
+      const bizClass = resolveBizClass(module)
+      const patch = flowPatches.get(`${bizClass}:${rowId}`)
+      if (patch?.length)
+        payload.processes = [...meta.processes, ...patch]
       payload.no = detail.no || meta.no
     }
 
