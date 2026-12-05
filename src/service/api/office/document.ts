@@ -21,4 +21,12 @@ export default {
   suppliesSearch: (data: Service.SearchCondition) => {
     return request.Post<Service.ResultPage<Recordable>>('office/supplies/search', data)
   },
+  /** 日程（按月取） */
+  scheduleList: (data: Recordable) => {
+    return request.Post<Service.ResultPage<Recordable>>('office/schedule/list', data)
+  },
+  /** 任务列表 */
+  taskList: (data: Recordable) => {
+    return request.Post<Service.ResultPage<Recordable>>('office/task/list', data)
+  },
 }

@@ -28,6 +28,7 @@ import { resolveHrMock } from './data/hr'
 import { applyMutation, withMutation } from './data/mutation'
 import { resolveAnnouncementDetail, resolveAnnouncementList, resolveDispatchDetail, resolveDispatchList, resolveReceiveDetail, resolveReceiveList } from './data/office'
 import { resolveMeetingList, resolveSuppliesList, resolveVehicleList } from './data/office-admin'
+import { resolveScheduleList, resolveTaskList } from './data/office-collab'
 import { buildPermissionTree, MOCK_PERMISSION_CODES } from './data/permissions'
 import { resolvePurchaseMock } from './data/purchase'
 import { createRng, dateOffset, floatBetween, intBetween, pick, toDateString, toDateTimeString } from './data/random'
@@ -1373,6 +1374,12 @@ export function handleMockRequest(input: MockRequestInput): MockPayload {
         return ok(resolveMeetingList(params))
       return ok(resolveSuppliesList(params))
     }
+  }
+
+  // ---------- 日程与任务 ----------
+  if (/^office\/(schedule|task)/.test(module)) {
+    if (/\/(search|list)$/.test(path))
+      return ok(/schedule/.test(path) ? resolveScheduleList(params) : resolveTaskList(params))
   }
 
   // ---------- 通用列表 ----------

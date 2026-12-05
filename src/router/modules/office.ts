@@ -7,7 +7,7 @@ const routes: RouteRecordRaw[] = [
     meta: {
       title: '协同办公',
       icon: 'ant-design:notification-outlined',
-      permissions: ['OFFICE_ANNOUNCEMENT', 'OFFICE_DOCUMENT', 'OFFICE_ADMIN'],
+      permissions: ['OFFICE_ANNOUNCEMENT', 'OFFICE_DOCUMENT', 'OFFICE_ADMIN', 'OFFICE_COLLAB'],
       alwaysShow: true,
       sort: 15,
     },
@@ -71,6 +71,26 @@ const routes: RouteRecordRaw[] = [
           keepAlive: true,
         },
         component: () => import('@/views/office/supplies/index.vue'),
+      },
+      {
+        path: 'schedule',
+        name: 'OfficeSchedule',
+        meta: {
+          title: '日程安排',
+          permissions: ['OFFICE_COLLAB'],
+          keepAlive: true,
+        },
+        component: () => import('@/views/office/schedule/index.vue'),
+      },
+      {
+        path: 'task',
+        name: 'OfficeTask',
+        meta: {
+          title: '任务分派',
+          permissions: ['OFFICE_COLLAB'],
+          keepAlive: true,
+        },
+        component: () => import('@/views/office/task/index.vue'),
       },
     ],
   },

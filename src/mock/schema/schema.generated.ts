@@ -2989,7 +2989,7 @@ export const MODULE_SCHEMA: Record<string, MockDirSchema> = {
       },
       {
         "field": "period",
-        "title": ""
+        "title": "用车时间"
       },
       {
         "field": "cashflow_in",
@@ -3192,7 +3192,7 @@ export const MODULE_SCHEMA: Record<string, MockDirSchema> = {
         "title": "会议主题"
       },
       {
-        "field": "start_time",
+        "field": "period",
         "title": "使用时间"
       },
       {
@@ -3222,7 +3222,7 @@ export const MODULE_SCHEMA: Record<string, MockDirSchema> = {
         "title": "会议主题"
       },
       {
-        "field": "start_time",
+        "field": "period",
         "title": "使用时间"
       },
       {
@@ -3303,6 +3303,11 @@ export const MODULE_SCHEMA: Record<string, MockDirSchema> = {
         "title": "状态"
       }
     ]
+  },
+  "office/schedule": {
+    "formats": [],
+    "columnFields": [],
+    "fields": []
   },
   "office/supplies": {
     "formats": [
@@ -3385,6 +3390,11 @@ export const MODULE_SCHEMA: Record<string, MockDirSchema> = {
       }
     ]
   },
+  "office/task": {
+    "formats": [],
+    "columnFields": [],
+    "fields": []
+  },
   "office/vehicle": {
     "formats": [
       "atlas/office/vehicle/list"
@@ -3407,7 +3417,7 @@ export const MODULE_SCHEMA: Record<string, MockDirSchema> = {
         "title": "目的地"
       },
       {
-        "field": "start_time",
+        "field": "period",
         "title": "用车时间"
       },
       {
@@ -3417,10 +3427,6 @@ export const MODULE_SCHEMA: Record<string, MockDirSchema> = {
       {
         "field": "vehicle",
         "title": "车辆"
-      },
-      {
-        "field": "driver",
-        "title": "司机"
       },
       {
         "field": "status",
@@ -3445,7 +3451,7 @@ export const MODULE_SCHEMA: Record<string, MockDirSchema> = {
         "title": "目的地"
       },
       {
-        "field": "start_time",
+        "field": "period",
         "title": "用车时间"
       },
       {
@@ -3455,10 +3461,6 @@ export const MODULE_SCHEMA: Record<string, MockDirSchema> = {
       {
         "field": "vehicle",
         "title": "车辆"
-      },
-      {
-        "field": "driver",
-        "title": "司机"
       },
       {
         "field": "status",
@@ -4501,7 +4503,7 @@ export const FIELD_TITLE_DICT: Record<string, string> = {
   "booking_no": "预定单号",
   "room": "会议室",
   "subject": "会议主题",
-  "start_time": "用车时间",
+  "period": "用车时间",
   "attendees": "人数",
   "booker": "预定人",
   "from_unit": "来文单位",
@@ -4514,7 +4516,6 @@ export const FIELD_TITLE_DICT: Record<string, string> = {
   "destination": "目的地",
   "passengers": "人数",
   "vehicle": "车辆",
-  "driver": "司机",
   "order_no": "采购订单",
   "supplier_name": "供应商名称",
   "item_category": "品类",
@@ -4635,6 +4636,7 @@ export const ROUTE_PERMISSIONS: string[] = [
   "MDM_SUBJECT",
   "OFFICE_ADMIN",
   "OFFICE_ANNOUNCEMENT",
+  "OFFICE_COLLAB",
   "OFFICE_DOCUMENT",
   "PUR_ORDER_LIST",
   "PUR_ORDER_REQUEST",
